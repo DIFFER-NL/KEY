@@ -9,7 +9,7 @@
 # option) any later version. See the files COPYING.LESSER and COPYING.
 
 #################################### Begin #####################################
-
+#
 # Definitions
 #
 # Magnetic field strength:
@@ -19,8 +19,8 @@
 #
 # Normalized plasma pressure:
 # -> β_ref ≡ 8πi * n_e0 * T_e0 / B_ref^2 
-# -> β_e ≡ 8πi n_e0 T_e0 / B(θ)^2 
-# -> β_i ≡ 8πi n_i0 T_i0 / B(θ)^2 
+# -> β_e ≡ 8πi * n_e0 * T_e0 / B(θ)^2 
+# -> β_i ≡ 8πi * n_i0 * T_i0 / B(θ)^2 
 # -> β_e = β_ref / (B^hat)^2 
 #
 # For n_e0 ≈ n_i0, and τ ≡ T_e0/T_i0 we have
@@ -34,14 +34,14 @@
 #
 # This means that kyrho used here in KEY is NOT the same as kyrho in GENE 
 #
-# Therefore, have created a converter below for k_y*ρ_ref^KEY and k_y*ρ_ref^GENE, 
-# as the user expects to insert kyrho as defined in GENE
+# Therefore, have created a converter below for kyrho^KEY and kyrho^GENE, 
+# as the user expects to insert kyrho^GENE
 #
 # Throughout this script, the argument 'kyrho' refers to kyrho_KEY 
-
+#
 ##################### Defining quantities in KBM equation ######################
 
-# Converting from kyrho^GENE to kyrho_KEY
+# Converting from kyrho^GENE to kyrho^KEY
 kyrho_key(kyrho_gene) = √2 * kyrho_gene 
 
 # Density-gradient scale length
@@ -84,7 +84,7 @@ b(kyrho) = 0.5 .* (kyrho ./ geo.B).^2 .* geo.gyy
 Ω_curveqgradB(omn,τ) = 2*Ω_B(omn,τ) # curvature drift = grad-B drift 
 
 # Choosing magnetic-curvature-drift 
-# NOTE: Be careful with this; might replace this term with separate grad-B and curvature frequencies 
+# NOTE: Be careful with this; might replace this term with separate grad-B and curvature drift frequencies 
 Ω_mag_curv(omn,τ) = Ω_gradBeqcurv(omn,τ) # (Ω_B + Ω_κ) ≡ 2Ω_κ # see notes for explanation of choice 
 
 # Sign/direction convention in KEY: 
