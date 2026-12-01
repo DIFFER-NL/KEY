@@ -81,14 +81,27 @@ include("main_KEY.jl")
   ```julia
   condition_M_op(beta)
   ```
+* **Evaluate the eigenvalue of the dominant mode $(\gamma = \gamma_\mathrm{max})$** using GIST geometry:
 
-* **Calculate the eigenfunction** for a given eigenvalue input:
+  ```julia
+  automatic_eigenvalue_finder_general_geometry()
+  ```
+  or using $s\text{-}\alpha$ tokamak geometry:
+
+  ```julia
+  automatic_eigenvalue_finder_salpha()
+  ```
+* **Calculate the eigenfunctions** corresponding to eigenvalues obtained using `condition_M_op(beta)`:
+
+  ```julia
+  M_op_efn_array_plot()
+  ```
+  or for any given eigenvalue input:
 
   ```julia
   M_op_efn_array_plot_any_input(eigenvalue)
   ```
-
-> **Note:** For more information on these functions, see [`src/matrix_formalism.jl`](src/matrix_formalism.jl).
+> **Note:** For more information on these functions, see [`src/matrix_formalism.jl`](src/matrix_formalism.jl) and [`src/automatic_parameter_scan.jl`](src/automatic_parameter_scan.jl).
 
 ### Parameter Scans
 
@@ -97,17 +110,25 @@ include("main_KEY.jl")
   ```julia
   automatic_betascan_general_geometry_zoomer()
   ```
+  or using $s\text{-}\alpha$ tokamak geometry:
 
+  ```julia
+  automatic_betascan_salpha_zoomer()
+  ```
 * **Perform an automatic $k_y$-scan** using GIST geometry:
 
   ```julia
   automatic_kyscan_general_geometry_zoomer()
   ```
+  or using $s\text{-}\alpha$ tokamak geometry:
+
+  ```julia
+  automatic_kyscan_salpha_zoomer()
+  ```
 
 > **Notes:**
 >
-> * Analogous functions exist for $s\text{-}\alpha$ tokamak geometry, whereby the geometry is generated consistently throughout the scan.
-> * An input-parameters list and eigenvalue-eigenvector data can be automatically stored to the output directory using these functions.
+> * An input-parameters list and eigenvalue-eigenvector data can be automatically stored to the `output` directory using these functions.
 > * For full details, see [`src/automatic_parameter_scan.jl`](src/automatic_parameter_scan.jl).
 
 ## License & Copyright
