@@ -153,7 +153,7 @@ end
 # i) Q_fluid
 Q_fluid(Ω,τ,kyrho,η_i,omn) = α_i(kyrho,omn,0,Ω,η_i,τ) .+ ((Ω_mag_curv(omn,τ)/Ω) .- b(kyrho)) .* α_i(kyrho,omn,1,Ω,η_i,τ)   
 
-# ii) Q_kinetic_partial_res
+# ii) Q_analytic_resonant
 
 # Using trick by Maikel Morren, where we transform:
 # ξ → ξ_new = sign(imag[ξ]) * ξ
@@ -201,7 +201,6 @@ end
 
 # iii)  Q_numeric_resonant
 # Numerical evaluation of resonant ion integral Q
-# See notes for explanation of steps
     
 # Defining different options for magnetic-curvature-drift term (pressure term in GENE): Full-drift, gradB_eq_curv, curv_eq_gradB
 
